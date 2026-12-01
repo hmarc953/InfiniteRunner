@@ -38,7 +38,15 @@ public class Spawner : MonoBehaviour
 
         // Instanciar un obst�culo aleatorio
         int index = Random.Range(0, obstacles.Length);
-        Instantiate(obstacles[index], selectedSpawnPoint.position, Quaternion.identity);
+        GameObject obstacle = obstacles[index];
+        Vector3 spawnPosition = selectedSpawnPoint.position;
+
+        if (obstacle.TryGetComponent<ObstaculosMovimiento>(out var movement) && movement.useFixedSpawnHeight)
+        {
+            spawnPosition.y = movement.spawnHeight;
+        }
+
+        Instantiate(obstacle, spawnPosition, Quaternion.identity);
 
         // Probabilidad de generar una moneda
         if (Random.value < coinChance)

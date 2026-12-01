@@ -1471,6 +1471,8 @@ MonoBehaviour:
   obstacles:
   - {fileID: 5780101128848994433, guid: 46d95e6d850fdbf44ba246fe6f8d7de7, type: 3}
   - {fileID: 8471950495042566892, guid: bf9d2acc44354fb4690787c74a5bb532, type: 3}
+  - {fileID: 8471950495042566892, guid: 2601341f127d7214f9c0fd5d27d4c6ff, type: 3}
+  - {fileID: 8471950495042566892, guid: b58b3b6178c9db04e932c7ce9989f072, type: 3}
   coinPrefab: {fileID: 4419403942684429290, guid: 040f32fd65a59c54a8423196faabbc05, type: 3}
   spawnPoints:
   - {fileID: 1044797609}

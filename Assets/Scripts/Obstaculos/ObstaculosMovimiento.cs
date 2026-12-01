@@ -5,14 +5,35 @@ using UnityEngine;
 public class ObstaculosMovimiento : MonoBehaviour
 {
     public float moveSpeed = 5f; // Velocidad de movimiento
-    public float destroyXPosition = -10f; // Punto donde el obstáculo se destruye
+    public float destroyXPosition = -10f; // Punto donde el obstï¿½culo se destruye
+    public bool useFixedSpawnHeight;
+    public float spawnHeight;
+    public float verticalAmplitude;
+    public float verticalFrequency = 1f;
+
+    private float initialY;
+    private float elapsedTime;
+
+    void Start()
+    {
+        initialY = transform.position.y;
+    }
 
     void Update()
     {
-        // Mueve el obstáculo hacia la izquierda
+        // Mueve el obstï¿½culo hacia la izquierda
         transform.position += Vector3.left * moveSpeed * Time.deltaTime;
 
-        // Destruye el obstáculo cuando sale de la pantalla
+        if (verticalAmplitude > 0f)
+        {
+            elapsedTime += Time.deltaTime;
+
+            Vector3 position = transform.position;
+            position.y = initialY + Mathf.Sin(elapsedTime * verticalFrequency * 2f * Mathf.PI) * verticalAmplitude;
+            transform.position = position;
+        }
+
+        // Destruye el obstï¿½culo cuando sale de la pantalla
         if (transform.position.x < destroyXPosition)
         {
             Destroy(gameObject);
