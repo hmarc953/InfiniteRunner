@@ -5,13 +5,13 @@ using UnityEngine;
 public class Spawner : MonoBehaviour
 {
     [Header("Spawn Settings")]
-    public GameObject[] obstacles; // Prefabs de obstáculos
+    public GameObject[] obstacles; // Prefabs de obstï¿½culos
     public GameObject coinPrefab; // Prefab de moneda
     public Transform[] spawnPoints; // Lista de puntos de spawn
     public float spawnInterval = 2f; // Tiempo entre cada spawn
     public float coinChance = 0.3f; // Probabilidad de generar una moneda
 
-    private Transform lastSpawnPoint; // Último punto de spawn usado
+    private Transform lastSpawnPoint; // ï¿½ltimo punto de spawn usado
 
     void Start()
     {
@@ -20,16 +20,23 @@ public class Spawner : MonoBehaviour
 
     void SpawnObstacle()
     {
-        // Selecciona un punto de spawn aleatorio que no sea el anterior
-        Transform selectedSpawnPoint;
-        do
+        if (spawnPoints.Length == 0)
         {
-            selectedSpawnPoint = spawnPoints[Random.Range(0, spawnPoints.Length)];
-        } while (selectedSpawnPoint == lastSpawnPoint);
+            return;
+        }
 
-        lastSpawnPoint = selectedSpawnPoint; // Guarda la última posición usada
+        int spawnPointIndex = Random.Range(0, spawnPoints.Length);
 
-        // Instanciar un obstáculo aleatorio
+        // El bucle anterior se trababa con un solo punto porque exigÃ­a elegir uno distinto.
+        if (spawnPoints.Length > 1 && spawnPoints[spawnPointIndex] == lastSpawnPoint)
+        {
+            spawnPointIndex = (spawnPointIndex + 1) % spawnPoints.Length;
+        }
+
+        Transform selectedSpawnPoint = spawnPoints[spawnPointIndex];
+        lastSpawnPoint = selectedSpawnPoint;
+
+        // Instanciar un obstï¿½culo aleatorio
         int index = Random.Range(0, obstacles.Length);
         Instantiate(obstacles[index], selectedSpawnPoint.position, Quaternion.identity);
 
