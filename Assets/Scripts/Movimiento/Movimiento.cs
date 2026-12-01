@@ -6,10 +6,11 @@ public class Movimiento : MonoBehaviour
 {
     [Header("Player Settings")]
     public float jumpForce = 8f; // Fuerza del salto
-    public float crouchScale = 0.5f; // Tamaño del jugador al agacharse
-    public float crouchDuration = 0.5f; // Duración de la animación de agacharse
+    public float crouchScale = 0.5f; // Tamaï¿½o del jugador al agacharse
+    public float crouchDuration = 0.5f; // Duraciï¿½n de la animaciï¿½n de agacharse
 
     private Rigidbody rb;
+    [SerializeField] private GameManager gameManager;
     private Vector3 originalScale;
     private bool isGrounded = true;
     private bool isCrouching = false;
@@ -17,7 +18,7 @@ public class Movimiento : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-        originalScale = transform.localScale; // Guarda el tamaño original
+        originalScale = transform.localScale; // Guarda el tamaï¿½o original
     }
 
     void Update()
@@ -44,7 +45,21 @@ public class Movimiento : MonoBehaviour
         }
     }
 
-    // Corrutina para agacharse y volver a su tamaño normal
+    
+    private void OnTriggerEnter(Collider other)
+    {
+        if (GameManager.gameOver || !other.CompareTag("Moneda"))
+        {
+            return;
+        }
+
+        // Antes la moneda atravesaba al jugador sin registrarse como recogida.
+        other.enabled = false;
+        gameManager.totalCoins++;
+        Destroy(other.gameObject);
+    }
+
+    // Corrutina para agacharse y volver a su tamaï¿½o normal
     private System.Collections.IEnumerator Crouch()
     {
         isCrouching = true;
