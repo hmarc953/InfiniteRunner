@@ -13,6 +13,7 @@ public class Movimiento : MonoBehaviour
     [SerializeField] private GameManager gameManager;
     private Vector3 originalScale;
     private bool isGrounded = true;
+    private bool doubleJumpUsed;
     private bool isCrouching = false;
 
     void Start()
@@ -24,10 +25,22 @@ public class Movimiento : MonoBehaviour
     void Update()
     {
         // Saltar
-        if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
+        if (Input.GetKeyDown(KeyCode.Space))
         {
-            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
-            isGrounded = false;
+            if (isGrounded)
+            {
+                rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+                isGrounded = false;
+            }
+            else if (!doubleJumpUsed)
+            {
+                Vector3 velocity = rb.linearVelocity;
+                velocity.y = 0f;
+                rb.linearVelocity = velocity;
+
+                rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+                doubleJumpUsed = true;
+            }
         }
 
         // Agacharse
@@ -42,10 +55,11 @@ public class Movimiento : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             isGrounded = true;
+            doubleJumpUsed = false;
         }
     }
 
-    
+
     private void OnTriggerEnter(Collider other)
     {
         if (GameManager.gameOver || !other.CompareTag("Moneda"))
