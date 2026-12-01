@@ -77,8 +77,18 @@ public class Movimiento : MonoBehaviour
     private System.Collections.IEnumerator Crouch()
     {
         isCrouching = true;
+
+        Vector3 capsuleExtents = GetComponent<CapsuleCollider>().bounds.extents;
+        float crouchedHalfHeight = Mathf.Max(capsuleExtents.y * crouchScale, capsuleExtents.x);
+        Vector3 heightOffset = Vector3.up * (capsuleExtents.y - crouchedHalfHeight);
+
+        // Compensa el cambio de altura para que los pies queden en la misma posición.
         transform.localScale = new Vector3(originalScale.x, originalScale.y * crouchScale, originalScale.z);
+        rb.position -= heightOffset;
+
         yield return new WaitForSeconds(crouchDuration);
+
+        rb.position += heightOffset;
         transform.localScale = originalScale;
         isCrouching = false;
     }
