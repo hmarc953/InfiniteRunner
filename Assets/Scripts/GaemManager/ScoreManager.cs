@@ -7,6 +7,7 @@ public class ScoreManager : MonoBehaviour
 {
     public TextMeshProUGUI scoreTxt;
     private float score = 0;
+    public int CurrentScore => Mathf.FloorToInt(score);
     // Start is called before the first frame update
     void Start()
     {
@@ -18,8 +19,8 @@ public class ScoreManager : MonoBehaviour
     {
         if (!GameManager.gameOver)
         {
-            score += Time.deltaTime * 10; // Incrementa la puntuación con el tiempo
-            scoreTxt.text = "Score: " + Mathf.FloorToInt(score);
+            score += Time.deltaTime * 10; // Incrementa la puntuaciï¿½n con el tiempo
+            scoreTxt.text = "Score: " + CurrentScore;
         }
     }
 }

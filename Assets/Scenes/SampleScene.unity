@@ -1478,8 +1478,11 @@ MonoBehaviour:
   - {fileID: 1044797609}
   - {fileID: 486228379}
   - {fileID: 1978846985}
-  spawnInterval: 2
+  spawnInterval: 3.25
   coinChance: 0.3
+  scoreManager: {fileID: 632948242}
+  intervalReduction: 0.1
+  minimumSpawnInterval: 2.75
 --- !u!4 &2128287729
 Transform:
   m_ObjectHideFlags: 0

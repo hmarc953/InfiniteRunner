@@ -12,10 +12,13 @@ public class Spawner : MonoBehaviour
     public float coinChance = 0.3f; // Probabilidad de generar una moneda
 
     private Transform lastSpawnPoint; // �ltimo punto de spawn usado
+    [SerializeField] private ScoreManager scoreManager;
+    [SerializeField] private float intervalReduction = 0.10f;
+    [SerializeField] private float minimumSpawnInterval = 2.75f;
 
     void Start()
     {
-        InvokeRepeating("SpawnObstacle", 1f, spawnInterval);
+        Invoke(nameof(SpawnObstacle), 1f);
     }
 
     void SpawnObstacle()
@@ -54,5 +57,9 @@ public class Spawner : MonoBehaviour
             Vector3 coinPosition = selectedSpawnPoint.position + new Vector3(0, 1.5f, 0);
             Instantiate(coinPrefab, coinPosition, Quaternion.identity);
         }
+
+        int difficultyLevel = scoreManager.CurrentScore / 100;
+        float nextInterval = Mathf.Max(minimumSpawnInterval, spawnInterval - difficultyLevel * intervalReduction);
+        Invoke(nameof(SpawnObstacle), nextInterval);
     }
 }
